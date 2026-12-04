@@ -1,0 +1,5 @@
+import React from "react";
+
+export default function LoginPage({ login, setLogin, error, loading, onSubmit, onBack }) {
+  return <section className="panel login-box"><div className="page-bar"><div><p className="eyebrow">ЛИЧНЫЙ КАБИНЕТ</p><h1>Вход в систему</h1></div><button className="btn" type="button" onClick={onBack}>← Назад</button></div><form onSubmit={onSubmit}><label htmlFor="login-input"><strong>Логин</strong></label><input id="login-input" className="input login-input" autoFocus value={login} onChange={(event) => setLogin(event.target.value)} placeholder="Например, client1" disabled={loading} /><p className="field-hint">Вход без пароля для демонстрации</p>{error && <p className="field-error" role="alert">{error}</p>}<button className="btn btn-primary full-width" type="submit" disabled={loading}>{loading ? "Загрузка..." : "Войти"}</button></form><div className="hint-logins"><span>Клиент: client1</span><span>Менеджер: manager1</span><span>Администратор: admin1</span></div></section>;
+}

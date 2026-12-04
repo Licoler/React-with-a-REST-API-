@@ -234,7 +234,7 @@ app.use((error, _req, res, _next) => {
   return errorJson(res, 500, "Внутренняя ошибка сервера.");
 });
 
-const port = Number(process.env.PORT) || 5000;
+const port = Number(process.env.PORT) || 5001;
 try {
   await sequelize.authenticate();
   app.listen(port, () => console.log(`StepMarket API слушает http://localhost:${port}`));
